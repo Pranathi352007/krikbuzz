@@ -1,0 +1,8 @@
+{
+  "name": "krikbuzz-live",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": { "start": "node --env-file-if-exists=.env server.js", "test": "node --test test.js" },
+  "dependencies": { "ws": "^8.18.0" }
+}

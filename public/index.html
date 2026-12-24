@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krikbuzz Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Krikbuzz Live</h1><p id="conn" role="status">Connecting…</p>
+  <p id="team">Waiting for the first ball…</p>
+  <p id="score" aria-live="polite">–</p>
+  <p id="detail"></p>
+  <p id="flash" role="status"></p>
+  <ol id="thisOver" aria-label="This over"></ol>
+</header>
+<main>
+<div class="col">
+  <section id="account" aria-label="Account">
+    <div class="tabs" id="authTabs"><button type="button" data-mode="login" aria-pressed="true">Log in</button><button type="button" data-mode="signup" aria-pressed="false">Sign up</button></div>
+    <form id="auth"><input name="name" placeholder="Your name" aria-label="Name" hidden><input name="email" type="email" required placeholder="Email" aria-label="Email">
+      <input name="password" type="password" minlength="6" required placeholder="Password" aria-label="Password">
+      <button id="authBtn" value="login">Log in</button></form>
+    <p id="who" role="status">Log in to predict, chat and ask.</p>
+    <button type="button" id="logout" hidden>Log out</button></section>
+  <section id="predictBox"><h2>Predict the next over</h2><p id="openOver">Loading…</p>
+    <div id="buckets"><button data-b="0-5">0-5 runs</button><button data-b="6-10">6-10 runs</button><button data-b="11+">11+ runs</button></div>
+    <p id="predMsg" role="status"></p></section>
+  <section id="askBox"><h2>Ask the match</h2>
+    <form id="askForm"><input name="question" maxlength="200" required aria-label="Your question" placeholder="Who is the top scorer?"><button>Ask</button></form>
+    <div class="tabs" id="chips"><button>Who is the top scorer?</button><button>Who has the most wickets?</button><button>What is the run rate?</button></div>
+    <p id="answer" role="status"></p></section>
+  <section id="boardBox"><h2>Leaderboard</h2><ol id="board"><li class="empty">No predictions yet.</li></ol></section>
+</div>
+<div class="col">
+  <section id="feedBox"><h2>Ball by ball</h2><div class="tabs" id="filters"><button data-f="all" aria-pressed="true">All</button><button data-f="bound" aria-pressed="false">Boundaries</button><button data-f="wkt" aria-pressed="false">Wickets</button></div><ul id="feed"><li class="empty">No balls yet.</li></ul></section>
+  <section id="chatBox"><h2>Fan chat</h2><ul id="chat" aria-live="polite"><li class="empty">No messages yet. Say something.</li></ul>
+    <form id="chatForm"><input name="text" maxlength="200" required aria-label="Chat message" placeholder="Cheer your team"><button>Send</button></form>
+    <p id="chatMsg" role="alert"></p></section>
+  <section id="squadBox"><h2>Squads</h2><div class="tabs" id="teams"></div><ul id="squad"><li class="empty">Loading players…</li></ul></section>
+</div>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
