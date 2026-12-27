@@ -286,3 +286,30 @@ The project includes:
 ## 16. Conclusion
 
 Krikbuzz Live demonstrates a modular, real-time application architecture integrating cricket simulation, WebSocket communication, AI-generated commentary, persistent storage, and interactive user predictions.
+
+## 17. Data Model
+
+The SQLite schema is defined in db.js.
+
+| Table | Fields | Purpose |
+|---|---|---|
+| users | id, email, name, hash, role | Accounts and roles; email is unique |
+| balls | seq, match, cycle, innings, over, data | Ordered match events; seq is the primary key |
+| predictions | user, match, cycle, innings, over, bucket, points | One prediction per user and match/over |
+| chat | id, match, user, name, text, at | Match chat history |
+| commentary | key, text | Cached AI commentary |
+
+Predictions have a unique constraint on (user, match, cycle, innings, over). The commentary key is a serialized set of ball facts. Leaderboard values are derived from prediction points.
+
+## 18. Design Trade-offs
+
+- **SQLite:** simple local setup and persistence for a single service; not designed here for multiple independently running replicas. A persistent disk is needed on ephemeral hosting.
+- **WebSockets:** low-latency score and chat updates with sequence-based replay; reconnecting clients need to handle missed events.
+- **Asynchronous AI:** the score does not wait for commentary; commentary can arrive later or use a template.
+- **AI question classification:** the model selects an intent while match data supplies numeric answers; unsupported questions are declined.
+- **Rate limits and caching:** reduce API use and latency, at the cost of less varied commentary and possible fallback text.
+- **Seeded simulation:** repeatable match generation makes testing easier; it is a simulation, not a real sports data feed.
+
+## 19. API Route Prefix
+
+The match routes listed above use the prefix `/api/matches/{matchId}`, for example `POST /api/matches/demo/predictions`. The WebSocket connection can use `/ws?matchId=demo&since=0` for replay.
